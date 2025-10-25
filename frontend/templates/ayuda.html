@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ayuda - Tecnologías Chapinas</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .header p {
+            color: #666;
+            font-size: 18px;
+        }
+        .student-info {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .student-info h2 {
+            margin-bottom: 20px;
+            font-size: 28px;
+        }
+        .student-info .info-row {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 20px;
+        }
+        .student-info .info-item {
+            display: flex;
+            flex-direction: column;
+        }
+        .student-info .info-label {
+            font-size: 14px;
+            opacity: 0.9;
+            margin-bottom: 5px;
+        }
+        .student-info .info-value {
+            font-size: 20px;
+            font-weight: 600;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        .section p {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        .feature-card h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+        .feature-card p {
+            color: #666;
+            font-size: 14px;
+        }
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .tech-badge {
+            background: #e7f3ff;
+            color: #667eea;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+        .btn-back {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+        .btn-back:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+        .center {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Sistema de Gestión de Infraestructura en la Nube</h1>
+            <p>Tecnologías Chapinas S.A.</p>
+        </div>
+
+        <div class="student-info">
+            <h2>Información del Desarrollador</h2>
+            <div class="info-row">
+                <div class="info-item">
+                    <span class="info-label">Nombre:</span>
+                    <span class="info-value">Juan Carlos Humberto Reyes Chavarria</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-label">Carné:</span>
+                    <span class="info-value">202307699</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Descripción del Proyecto</h3>
+            <p>
+                Este sistema implementa una solución integral para la gestión de infraestructura en la nube, 
+                permitiendo a Tecnologías Chapinas S.A. administrar recursos, categorías, configuraciones, 
+                clientes e instancias de manera eficiente mediante una API REST basada en el protocolo HTTP 
+                y comunicación XML.
+            </p>
+            <p>
+                El proyecto está desarrollado bajo el paradigma de Programación Orientada a Objetos (POO) 
+                y utiliza una arquitectura cliente-servidor con dos componentes principales: un backend en 
+                Flask que proporciona servicios API y un frontend en Django para la interfaz de usuario.
+            </p>
+        </div>
+
+        <div class="section">
+            <h3>Funcionalidades Principales</h3>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h4>Carga de Configuraciones</h4>
+                    <p>Permite cargar archivos XML con configuraciones de recursos para instancias.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Carga de Consumos</h4>
+                    <p>Registra el consumo de recursos por parte de los clientes en sus instancias.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Consulta de Datos</h4>
+                    <p>Visualiza todos los datos del sistema: recursos, categorías, clientes e instancias.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Creación de Datos</h4>
+                    <p>Interfaz para crear nuevos recursos, categorías y clientes en el sistema.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Generación de Facturas</h4>
+                    <p>Calcula y genera facturas detalladas por cliente según el consumo de recursos.</p>
+                </div>
+                <div class="feature-card">
+                    <h4>Reset del Sistema</h4>
+                    <p>Reinicia el sistema eliminando todos los datos almacenados.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Tecnologías Utilizadas</h3>
+            <div class="tech-stack">
+                <span class="tech-badge">Python 3.x</span>
+                <span class="tech-badge">Flask 3.0.0</span>
+                <span class="tech-badge">Django 5.2.7</span>
+                <span class="tech-badge">XML</span>
+                <span class="tech-badge">HTTP/REST API</span>
+                <span class="tech-badge">HTML5/CSS3</span>
+                <span class="tech-badge">JavaScript</span>
+                <span class="tech-badge">POO</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Arquitectura del Sistema</h3>
+            <p>
+                <strong>Backend (Flask):</strong> API REST que expone endpoints para todas las operaciones 
+                del sistema. Maneja la lógica de negocio, validaciones mediante expresiones regulares y 
+                almacenamiento en memoria de todos los datos.
+            </p>
+            <p>
+                <strong>Frontend (Django):</strong> Interfaz web que consume los servicios del backend 
+                mediante peticiones HTTP. Proporciona una experiencia de usuario amigable para todas 
+                las operaciones del sistema.
+            </p>
+            <p>
+                <strong>Comunicación:</strong> Todo el intercambio de datos entre frontend y backend se 
+                realiza mediante archivos XML, siguiendo los esquemas definidos en la especificación del proyecto.
+            </p>
+        </div>
+
+        <div class="section">
+            <h3>Validaciones Implementadas</h3>
+            <p>
+                El sistema implementa validaciones robustas mediante expresiones regulares:
+            </p>
+            <p>
+                <strong>NIT:</strong> Formato de 1-9 dígitos seguidos de guión y dígito verificador (0-9 o K)
+            </p>
+            <p>
+                <strong>Fechas:</strong> Formato dd/mm/aaaa
+            </p>
+            <p>
+                <strong>Fecha y Hora:</strong> Formato dd/mm/aaaa hh:mm
+            </p>
+        </div>
+
+        <div class="center">
+            <a href="/" class="btn-back">Volver al Menú Principal</a>
+        </div>
+    </div>
+</body>
+</html>
