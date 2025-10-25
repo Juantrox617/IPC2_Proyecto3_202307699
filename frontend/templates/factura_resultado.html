@@ -210,15 +210,26 @@
             {% for instancia in instancias %}
             <div class="instancia-card">
                 <div class="instancia-header">
-                    <span class="instancia-nombre">{{ instancia.nombre }}</span>
+                    <span class="instancia-nombre">{{ instancia.nombre }} - Tiempo Total: {{ instancia.tiempo_total }} horas</span>
                     <span class="instancia-estado estado-{{ instancia.estado }}">{{ instancia.estado }}</span>
                 </div>
+                
+                <div style="margin: 10px 0; padding: 10px; background: #f8f9fa; border-radius: 5px;">
+                    <strong>Detalle de Consumos:</strong>
+                    <ul style="margin: 5px 0; padding-left: 20px;">
+                        {% for consumo in instancia.consumos_detalle %}
+                        <li>{{ consumo.fechaHora }} - {{ consumo.tiempo }} horas</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+                
                 <table class="recursos-table">
                     <thead>
                         <tr>
                             <th>Recurso</th>
                             <th>Cantidad</th>
                             <th>Valor por Hora</th>
+                            <th>Tiempo (hrs)</th>
                             <th>Subtotal</th>
                         </tr>
                     </thead>
@@ -228,11 +239,12 @@
                             <td>{{ recurso.nombre }}</td>
                             <td>{{ recurso.cantidad }} {{ recurso.metrica }}</td>
                             <td>Q {{ recurso.valorXhora }}</td>
+                            <td>{{ recurso.tiempo }}</td>
                             <td>Q {{ recurso.subtotal }}</td>
                         </tr>
                         {% endfor %}
                         <tr class="subtotal-row">
-                            <td colspan="3" style="text-align: right;">Subtotal Instancia:</td>
+                            <td colspan="4" style="text-align: right;">Subtotal Instancia:</td>
                             <td>Q {{ instancia.subtotal }}</td>
                         </tr>
                     </tbody>
@@ -252,6 +264,15 @@
         </div>
 
         <div class="button-group">
+            {% if instancias %}
+            <form method="post" action="/generar-factura-pdf/" style="display: inline;">
+                {% csrf_token %}
+                <input type="hidden" name="nit_cliente" value="{{ cliente.nit }}">
+                <input type="hidden" name="fecha_inicio" value="{{ fecha_inicio }}">
+                <input type="hidden" name="fecha_fin" value="{{ fecha_fin }}">
+                <button type="submit" class="btn btn-primary">Descargar PDF</button>
+            </form>
+            {% endif %}
             <a href="/generar_factura" class="btn btn-secondary">Nueva Factura</a>
             <a href="/" class="btn btn-primary">Volver al Menú</a>
         </div>

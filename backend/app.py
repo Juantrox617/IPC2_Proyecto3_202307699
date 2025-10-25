@@ -158,6 +158,13 @@ def consultar_datos():
             ET.SubElement(instancia_elem, 'fechaFinal').text = instancia.fechaFinal
         ET.SubElement(instancia_elem, 'estado').text = instancia.estado
     
+    consumos_elem = ET.SubElement(root, 'consumos')
+    for consumo in consumos:
+        consumo_elem = ET.SubElement(consumos_elem, 'consumo')
+        ET.SubElement(consumo_elem, 'idInstancia').text = str(consumo.instancia_id)
+        ET.SubElement(consumo_elem, 'fechaHora').text = consumo.fechaHora
+        ET.SubElement(consumo_elem, 'tiempo').text = str(consumo.tiempo)
+    
     return Response(ET.tostring(root, encoding='unicode'), mimetype='application/xml')
 
 @app.route('/crearRecurso', methods=['POST'])
